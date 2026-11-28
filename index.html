@@ -1,0 +1,698 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>한걸음 연습소</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-container">
+    <!-- Top Bar -->
+    <header>
+      <div class="brand-wrap" onclick="switchTab('home')">
+        <div class="brand-logo-icon">🌱</div>
+        <div class="brand-name">한걸음 연습소</div>
+      </div>
+      <div class="sdgs-pill" onclick="openSdgsModal()">
+        <span class="sdgs-dot"></span>
+        <span>SDGs 3 · 10</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+      <!-- 1. HOME TAB -->
+      <section id="tab-home" class="tab-content active">
+        <!-- Hero Banner with exact required copy -->
+        <div class="hero-banner">
+          <div class="hero-tag">느려도 괜찮아 🍃</div>
+          <h2 class="hero-title">느려도 괜찮아. 오늘은 한 번 해보는 걸로 충분해.</h2>
+          <p class="hero-desc">카페 주문이나 전화 예약을 미리 연습하고, 오늘 해본 작은 활동을 기록하는 곳</p>
+        </div>
+
+        <!-- Mind Temp Preview -->
+        <div class="mind-temp-preview">
+          <div class="temp-header">
+            <span class="temp-title">🌡️ 나의 마음 온도</span>
+            <span class="temp-badge" id="home-temp-text">36.5°C</span>
+          </div>
+          <div class="temp-track">
+            <div class="temp-bar" id="home-temp-bar" style="width: 15%;"></div>
+          </div>
+          <div class="temp-footnote">내가 해본 활동이 쌓이는 표시예요.</div>
+        </div>
+
+        <!-- Quick Launch Cards -->
+        <h3 class="section-title">✨ 오늘 하고 싶은 활동 고르기</h3>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="switchTab('practice')">
+            <div class="quick-icon-wrap" style="background: #EAF4EE; color: #3E7B5C;">🗣️</div>
+            <div class="quick-info">
+              <h4>사회 연습 시작하기</h4>
+              <p>카페 주문, 병원·미용실 전화, 첫 출근 인사 미리 말해보기</p>
+            </div>
+            <span class="arrow-icon">›</span>
+          </div>
+
+          <div class="quick-card" onclick="switchTab('mission')">
+            <div class="quick-icon-wrap" style="background: #FDF4E7; color: #DDA15E;">🎯</div>
+            <div class="quick-info">
+              <h4>오늘의 미션 보기</h4>
+              <p>아침·점심·저녁, 내 속도에 딱 맞는 작은 걸음 실천하기</p>
+            </div>
+            <span class="arrow-icon">›</span>
+          </div>
+
+          <div class="quick-card" onclick="switchTab('log')">
+            <div class="quick-icon-wrap" style="background: #FDF0ED; color: #E76F51;">📅</div>
+            <div class="quick-info">
+              <h4>나의 활동 기록</h4>
+              <p>달력에 남겨진 나의 발자국과 따스한 마음 온도 확인하기</p>
+            </div>
+            <span class="arrow-icon">›</span>
+          </div>
+        </div>
+
+        <!-- Warm Encouragement Quote -->
+        <div class="quote-box">
+          “새로운 문을 열기 전 긴장되는 것은 아주 자연스러워요. 준비가 될 때까지 여기서 편안하게 연습해봐요.”
+        </div>
+      </section>
+
+      <!-- 2. SOCIAL PRACTICE TAB -->
+      <section id="tab-practice" class="tab-content">
+        <!-- Scenario List Mode -->
+        <div id="sim-list-view">
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;">가상 사회 연습 체험</h3>
+            <p style="font-size: 13.5px; color: var(--text-muted);">미리 대사를 골라보거나 직접 입력하며 상대방의 반응을 편안하게 경험해보세요.</p>
+          </div>
+
+          <div class="practice-list">
+            <!-- 1. Cafe -->
+            <div class="scenario-card" onclick="startSimulation('cafe')">
+              <div class="scenario-thumb-wrap">
+                <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="130" fill="#F7EFE5"/>
+                  <rect x="0" y="75" width="400" height="55" fill="#D8B18A"/>
+                  <rect x="30" y="15" width="120" height="50" rx="4" fill="#3D3B3C"/>
+                  <line x1="40" y1="28" x2="140" y2="28" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="40" y1="40" x2="110" y2="40" stroke="#E0A96D" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="40" y1="52" x2="130" y2="52" stroke="#E0A96D" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="270" cy="45" r="22" fill="#E8B298"/>
+                  <path d="M248 45 Q270 20 292 45 Z" fill="#583101"/>
+                  <rect x="245" y="68" width="50" height="60" rx="8" fill="#4A7C59"/>
+                  <rect x="180" y="70" width="16" height="24" rx="2" fill="#FFF"/>
+                  <path d="M196 76 Q202 82 196 88" stroke="#FFF" stroke-width="2" fill="none"/>
+                </svg>
+              </div>
+              <div class="scenario-card-body">
+                <span class="scenario-tag">주문하기</span>
+                <h4 class="scenario-title">1. 카페에서 음료 주문하기</h4>
+                <p class="scenario-desc">메뉴판과 주문대 앞에서 서두르지 않고 침착하게 원하는 메뉴 주문하기</p>
+              </div>
+            </div>
+
+            <!-- 2. Hospital -->
+            <div class="scenario-card" onclick="startSimulation('hospital')">
+              <div class="scenario-thumb-wrap">
+                <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="130" fill="#EBF4F6"/>
+                  <rect x="0" y="80" width="400" height="50" fill="#CDE3E6"/>
+                  <rect x="50" y="25" width="24" height="8" rx="2" fill="#71B2B7"/>
+                  <rect x="58" y="17" width="8" height="24" rx="2" fill="#71B2B7"/>
+                  <circle cx="280" cy="45" r="22" fill="#F3C6A5"/>
+                  <path d="M258 45 Q280 20 302 45 Z" fill="#2C3E50"/>
+                  <rect x="255" y="68" width="50" height="60" rx="8" fill="#71B2B7"/>
+                  <rect x="175" y="76" width="28" height="16" rx="3" fill="#FFF"/>
+                  <circle cx="295" cy="48" r="4" fill="#333"/>
+                </svg>
+              </div>
+              <div class="scenario-card-body">
+                <span class="scenario-tag">전화 예약</span>
+                <h4 class="scenario-title">2. 병원에 전화로 진료 예약하기</h4>
+                <p class="scenario-desc">증상과 희망 일시를 차분하게 전달하며 편안하게 진료 시간 잡기</p>
+              </div>
+            </div>
+
+            <!-- 3. Salon -->
+            <div class="scenario-card" onclick="startSimulation('salon')">
+              <div class="scenario-thumb-wrap">
+                <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="130" fill="#FCF0E8"/>
+                  <rect x="0" y="85" width="400" height="45" fill="#E8D1C5"/>
+                  <path d="M50 15 Q75 5 100 15 L100 75 L50 75 Z" fill="#FFF" stroke="#D3B8AA" stroke-width="3"/>
+                  <circle cx="265" cy="42" r="22" fill="#E8B298"/>
+                  <path d="M243 45 Q265 15 287 45 Z" fill="#B08968"/>
+                  <rect x="240" y="65" width="50" height="65" rx="8" fill="#E29578"/>
+                  <path d="M284 35 Q290 45 284 55" stroke="#333" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <div class="scenario-card-body">
+                <span class="scenario-tag">전화 예약</span>
+                <h4 class="scenario-title">3. 미용실에 전화로 예약하기</h4>
+                <p class="scenario-desc">원하는 시술 종류와 시간대를 부담 없이 묻고 상담 일정 조율하기</p>
+              </div>
+            </div>
+
+            <!-- 4. Part-time First Day -->
+            <div class="scenario-card" onclick="startSimulation('parttime')">
+              <div class="scenario-thumb-wrap">
+                <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="130" fill="#FAF5E8"/>
+                  <rect x="0" y="80" width="400" height="50" fill="#E5D9C2"/>
+                  <rect x="30" y="20" width="110" height="8" rx="2" fill="#C9B79C"/>
+                  <rect x="40" y="10" width="15" height="10" fill="#E07A5F"/>
+                  <rect x="65" y="8" width="18" height="12" fill="#81B29A"/>
+                  <circle cx="270" cy="44" r="22" fill="#F3C6A5"/>
+                  <path d="M248 44 Q270 18 292 44 Z" fill="#4A4E69"/>
+                  <rect x="245" y="67" width="50" height="60" rx="8" fill="#3D5A80"/>
+                  <circle cx="225" cy="40" r="7" fill="#F3C6A5"/>
+                  <line x1="245" y1="72" x2="225" y2="40" stroke="#F3C6A5" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="scenario-card-body">
+                <span class="scenario-tag">첫인사</span>
+                <h4 class="scenario-title">4. 아르바이트 첫 출근 때 인사하기</h4>
+                <p class="scenario-desc">함께 일할 매장 동료와 매니저님께 다정하고 산뜻하게 첫인사 나누기</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulation Stage Live Mode -->
+        <div id="sim-stage-container">
+          <div class="stage-nav">
+            <button class="back-btn" onclick="exitSimulation()">
+              <span>‹</span> 목록으로 돌아가기
+            </button>
+            <span class="stage-badge" id="sim-step-badge">1단계 연습 중</span>
+          </div>
+
+          <!-- Scene Viewport -->
+          <div class="scene-viewport">
+            <div class="scene-svg-wrap" id="sim-scene-graphic">
+              <!-- Inline SVG dynamically injected -->
+            </div>
+
+            <!-- Overlaid Speech Bubble of Counterpart -->
+            <div class="speech-bubble-overlay" id="sim-speech-bubble">
+              <div class="bubble-speaker">
+                <span id="sim-speaker-role">직원</span>
+                <span>• 지금 말하는 중</span>
+              </div>
+              <div class="bubble-text" id="sim-speaker-line">
+                어서오세요! 주문 도와드릴까요?
+              </div>
+            </div>
+          </div>
+
+          <!-- Warm coaching tip explaining why this expression helps -->
+          <div class="coaching-tip" id="sim-coaching-tip" style="display: none;">
+            <span class="tip-icon">💡</span>
+            <span id="sim-tip-text">팁 문구</span>
+          </div>
+
+          <!-- Interactive Choices & Direct Input Panel -->
+          <div id="sim-choices-panel">
+            <div class="options-label">👇 추천 답변 선택하기:</div>
+            <div class="options-grid" id="sim-options-grid">
+              <!-- Injected Option buttons -->
+            </div>
+
+            <!-- Direct Speech Input Field -->
+            <div class="direct-input-wrap">
+              <div class="direct-input-label">
+                <span>✍️</span> 내가 직접 말해보기 (입력하기)
+              </div>
+              <div class="direct-input-row">
+                <input type="text" id="sim-user-text-input" class="direct-input-field" placeholder="직접 하고 싶은 말을 입력해 보세요..." maxlength="80">
+                <button type="button" class="btn-send-input" id="btn-sim-send" onclick="submitDirectSpeech()">보내기</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Script and Action view -->
+          <div id="sim-result-panel" style="display: none;">
+            <div class="script-box">
+              <div class="script-header">
+                <span>📝</span> 오늘 완성한 실전 대화 대본
+              </div>
+              <div id="sim-script-timeline">
+                <!-- Turns timeline injected here -->
+              </div>
+            </div>
+
+            <div class="action-button-row">
+              <button class="btn-primary" id="btn-save-practice" onclick="openSavePracticeModal()">
+                🌱 오늘의 연습 기록하기
+              </button>
+              <button class="btn-secondary" onclick="restartCurrentSimulation()">
+                🔄 다른 대답으로 다시 연습하기
+              </button>
+              <button class="btn-secondary" onclick="switchTab('home')">
+                🏠 홈으로 돌아가기
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DAILY MISSIONS TAB -->
+      <section id="tab-mission" class="tab-content">
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;">단계별 데일리 미션</h3>
+          <p class="mission-header-desc">
+            그날의 마음 여유에 맞춰 시간대와 활동 범위를 자유롭게 골라보세요. 사진 인증 없이 한 줄 메모로 충분해요.
+          </p>
+        </div>
+
+        <!-- Time Selector -->
+        <div class="selector-block">
+          <div class="selector-title">
+            <span>⏰</span> 오늘 활동할 시간대를 골라주세요
+          </div>
+          <div class="chip-group" id="time-chips">
+            <button class="chip-btn" data-time="morning" onclick="selectTime('morning')">🌅 아침</button>
+            <button class="chip-btn" data-time="afternoon" onclick="selectTime('afternoon')">☀️ 점심</button>
+            <button class="chip-btn" data-time="evening" onclick="selectTime('evening')">🌙 저녁</button>
+          </div>
+        </div>
+
+        <!-- Scope Selector (All 3 unlocked from the start) -->
+        <div class="selector-block">
+          <div class="selector-title">
+            <span>🗺️</span> 활동 범위를 골라주세요
+          </div>
+          <div class="chip-group" id="scope-chips">
+            <button class="chip-btn" data-scope="home" onclick="selectScope('home')">🏠 집 안에서</button>
+            <button class="chip-btn" data-scope="near" onclick="selectScope('near')">👟 집 근처에서</button>
+            <button class="chip-btn" data-scope="connect" onclick="selectScope('connect')">🌱 동네와 연결하기</button>
+          </div>
+        </div>
+
+        <!-- Inline Warning Alert directly near recommend button -->
+        <div class="recommend-alert" id="mission-alert">
+          <span>⚠️</span>
+          <span id="mission-alert-text">아직 선택하지 않은 항목이 있어요.</span>
+        </div>
+
+        <!-- Recommend Trigger Button -->
+        <div class="recommend-btn-wrap">
+          <button class="btn-primary" style="width: 100%;" onclick="applyMissionFilter()">
+            ✨ 추천 미션 확인하기
+          </button>
+        </div>
+
+        <!-- Mission Cards Container -->
+        <div id="mission-cards-wrap" style="display: none;">
+          <div class="mission-results-title">
+            <span>🌿 추천된 오늘의 미션 (2개)</span>
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">한 번에 2개씩 추천</span>
+          </div>
+          <div id="mission-list-container">
+            <!-- 2 mission cards injected dynamically -->
+          </div>
+
+          <!-- Shuffle / View Other Missions Button -->
+          <button class="btn-shuffle-missions" onclick="shuffleMissions()">
+            <span>🔄</span> 다른 미션 보기
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. ACTIVITY LOG & CALENDAR TAB -->
+      <section id="tab-log" class="tab-content">
+        <!-- Mind Temperature Full Gauge -->
+        <div class="mind-gauge-card">
+          <div class="gauge-header-row">
+            <div class="gauge-title-box">
+              <h3>마음 온도</h3>
+              <p>내가 해본 활동이 쌓이는 표시예요.</p>
+            </div>
+            <div class="gauge-val-badge">
+              <span>🌡️</span>
+              <span id="gauge-temp-value">36.5°C</span>
+            </div>
+          </div>
+
+          <div class="gauge-bar-outer">
+            <div class="gauge-bar-fill" id="gauge-bar-fill" style="width: 15%;"></div>
+          </div>
+
+          <div class="gauge-stats-row">
+            <span>기준 36.5°C</span>
+            <span id="gauge-count-label">누적 활동 0회</span>
+            <span>따뜻한 40.0°C</span>
+          </div>
+
+          <div class="gauge-message" id="gauge-encouragement">
+            한 걸음 떼어보는 순간 마음의 온도가 차오를 거예요.
+          </div>
+        </div>
+
+        <!-- Monthly Calendar -->
+        <div class="calendar-card">
+          <div class="calendar-nav">
+            <button class="cal-arrow-btn" onclick="changeMonth(-1)">‹</button>
+            <span class="cal-month-title" id="cal-month-label">2026년 11월</span>
+            <button class="cal-arrow-btn" onclick="changeMonth(1)">›</button>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span style="color: #E76F51;">일</span>
+            <span>월</span>
+            <span>화</span>
+            <span>수</span>
+            <span>목</span>
+            <span>금</span>
+            <span style="color: #3E7B5C;">토</span>
+          </div>
+
+          <div class="calendar-days-grid" id="calendar-days-container">
+            <!-- Calendar day cells dynamically generated -->
+          </div>
+        </div>
+
+        <!-- Selected Date Records -->
+        <div class="date-records-section">
+          <div class="date-records-header-row">
+            <div>
+              <span class="date-records-title" id="selected-date-title">📅 날짜별 활동 내역</span>
+              <span style="font-size: 12.5px; color: var(--text-muted); margin-left: 6px;" id="selected-date-count">0건</span>
+            </div>
+            <!-- + 일기 쓰기 버튼 -->
+            <button class="btn-write-diary" onclick="openDiaryModal(null, selectedCalendarDayStr)">
+              <span>✏️</span> + 일기 쓰기
+            </button>
+          </div>
+
+          <div id="date-records-list">
+            <!-- Injected list of records & diaries on clicked date -->
+          </div>
+        </div>
+
+        <!-- Utility Buttons -->
+        <div class="util-buttons-wrap">
+          <button class="util-btn" onclick="seedSampleData()">💡 체험용 샘플 데이터 채우기</button>
+          <button class="util-btn" onclick="clearAllData()">🗑️ 기록 초기화</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bottom-nav">
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span>홈</span>
+      </button>
+      <button class="nav-btn" id="nav-practice" onclick="switchTab('practice')">
+        <span class="nav-icon">🗣️</span>
+        <span>사회 연습</span>
+      </button>
+      <button class="nav-btn" id="nav-mission" onclick="switchTab('mission')">
+        <span class="nav-icon">🎯</span>
+        <span>데일리 미션</span>
+      </button>
+      <button class="nav-btn" id="nav-log" onclick="switchTab('log')">
+        <span class="nav-icon">📅</span>
+        <span>나의 기록</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Memo & Photo Modal Sheet -->
+  <div class="modal-backdrop" id="memo-modal">
+    <div class="modal-sheet">
+      <h3 id="memo-modal-title">활동 완료 기록</h3>
+      <p id="memo-modal-subtitle">오늘의 작은 한 걸음을 축하해요! 원하시면 한 줄 메모나 사진을 남길 수 있어요.</p>
+      
+      <input type="text" class="memo-input" id="memo-text-input" placeholder="예: 떨렸지만 차분하게 잘 해냈다! (선택사항)" maxlength="80">
+
+      <!-- Photo Attachment Row -->
+      <div class="photo-upload-row">
+        <input type="file" id="modal-photo-input" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">
+        <button type="button" class="btn-photo-pick" onclick="triggerPhotoPick()">
+          <span>📷</span> 사진 추가 (선택)
+        </button>
+
+        <div class="photo-preview-wrap" id="photo-preview-box">
+          <img id="photo-preview-img" class="photo-preview-img" alt="미리보기">
+          <div class="photo-preview-actions">
+            <button type="button" class="btn-photo-action btn-photo-change" onclick="triggerPhotoPick()">사진 변경</button>
+            <button type="button" class="btn-photo-action btn-photo-remove" onclick="removePhotoSelection()">제거</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-btn-row">
+        <button class="btn-secondary" onclick="closeMemoModal(false)">취소</button>
+        <button class="btn-primary" id="btn-modal-save" onclick="closeMemoModal(true)">완료 기록하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diary Modal Sheet (Write & Edit) -->
+  <div class="modal-backdrop" id="diary-modal">
+    <div class="modal-sheet">
+      <h3 id="diary-modal-header">📖 자유 일기 쓰기</h3>
+      <p id="diary-modal-sub">오늘 있었던 일이나 마음에 남은 생각을 자유롭게 적어보세요.</p>
+
+      <input type="text" class="diary-input-title" id="diary-modal-title" placeholder="제목 (선택사항)" maxlength="50">
+      <textarea class="diary-input-body" id="diary-modal-body" placeholder="오늘 있었던 일이나 마음에 남은 생각을 자유롭게 적어보세요."></textarea>
+
+      <div class="modal-btn-row">
+        <button class="btn-secondary" onclick="closeDiaryModal()">취소</button>
+        <button class="btn-primary" id="btn-diary-save" onclick="saveDiaryEntry()">일기 저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal (Enlarged Photo View) -->
+  <div class="lightbox-backdrop" id="lightbox-modal" onclick="closeLightbox()">
+    <button class="lightbox-close-btn" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" class="lightbox-img" alt="사진 크게보기" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- SDGs Info Modal -->
+  <div class="modal-backdrop" id="sdgs-modal">
+    <div class="modal-sheet">
+      <h3>🌍 한걸음 연습소와 SDGs</h3>
+      <p>본 서비스는 UN 지속가능발전목표(SDGs)의 가치를 일상 속에 담고 있습니다.</p>
+      
+      <div style="background: #FAF8F5; border-radius: 12px; padding: 14px; margin-bottom: 12px;">
+        <h4 style="font-size: 14.5px; color: #4C9F38; margin-bottom: 4px;">🟢 목표 3: 건강과 웰빙</h4>
+        <p style="font-size: 12.5px; color: var(--text-main); margin: 0;">
+          고립·은둔 청년의 심리적 불안과 사회적 스트레스를 완화하고, 안전한 가상 대화와 저부담 미션으로 정신 건강 회복을 돕습니다.
+        </p>
+      </div>
+
+      <div style="background: #FAF8F5; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+        <h4 style="font-size: 14.5px; color: #DD1367; margin-bottom: 4px;">🔴 목표 10: 불평등 완화</h4>
+        <p style="font-size: 12.5px; color: var(--text-main); margin: 0;">
+          대인 접촉이 어려운 청년이 사회적 기회와 일상생활에서 소외되지 않도록 사회적 진입 장벽을 낮춥니다.
+        </p>
+      </div>
+
+      <button class="btn-primary" style="width: 100%;" onclick="closeSdgsModal()">확인했어요</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-msg">기록이 저장되었습니다.</div>
+
+  <!-- Embedded SVG Scene Templates (Detailed, warm style) -->
+  <div style="display: none;">
+    <!-- 1. Cafe Scene SVG -->
+    <svg id="svg-cafe" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cafeWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FDFBF7"/>
+          <stop offset="100%" stop-color="#F4ECE1"/>
+        </linearGradient>
+        <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFEAA7" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#FFEAA7" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="400" height="250" fill="url(#cafeWall)"/>
+      <rect x="0" y="200" width="400" height="50" fill="#E8DEC8"/>
+      <line x1="80" y1="0" x2="80" y2="40" stroke="#777" stroke-width="2"/>
+      <circle cx="80" cy="50" r="30" fill="url(#lampGlow)"/>
+      <path d="M70 40 Q80 34 90 40 L88 48 L72 48 Z" fill="#D4A373"/>
+      
+      <line x1="320" y1="0" x2="320" y2="35" stroke="#777" stroke-width="2"/>
+      <circle cx="320" cy="45" r="28" fill="url(#lampGlow)"/>
+      <path d="M310 35 Q320 29 330 35 L328 43 L312 43 Z" fill="#D4A373"/>
+
+      <rect x="30" y="45" width="130" height="85" rx="6" fill="#2B2D42" stroke="#A78B71" stroke-width="4"/>
+      <text x="50" y="66" fill="#FFF" font-size="11" font-weight="bold" font-family="sans-serif">CAFE MENU</text>
+      <text x="42" y="84" fill="#F4A261" font-size="9" font-family="sans-serif">• 아메리카노</text>
+      <text x="110" y="84" fill="#FFF" font-size="8" font-family="sans-serif">4.5</text>
+      <text x="42" y="99" fill="#F4A261" font-size="9" font-family="sans-serif">• 카페 라테</text>
+      <text x="110" y="99" fill="#FFF" font-size="8" font-family="sans-serif">5.0</text>
+      <text x="42" y="114" fill="#F4A261" font-size="9" font-family="sans-serif">• 바닐라 라테</text>
+      <text x="110" y="114" fill="#FFF" font-size="8" font-family="sans-serif">5.5</text>
+
+      <rect x="180" y="105" width="45" height="35" rx="4" fill="#4A5568"/>
+      <rect x="186" y="125" width="10" height="15" rx="2" fill="#E2E8F0"/>
+      <rect x="206" y="125" width="10" height="15" rx="2" fill="#E2E8F0"/>
+
+      <circle cx="280" cy="100" r="28" fill="#F8C8A6"/>
+      <path d="M252 100 Q280 65 308 100 Z" fill="#4A3B32"/>
+      <circle cx="272" cy="102" r="3" fill="#333"/>
+      <circle cx="288" cy="102" r="3" fill="#333"/>
+      <path d="M276 112 Q280 117 284 112" stroke="#C86D51" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="267" cy="108" r="4" fill="#FFB4A2" opacity="0.6"/>
+      <circle cx="293" cy="108" r="4" fill="#FFB4A2" opacity="0.6"/>
+      
+      <rect x="250" y="128" width="60" height="75" rx="10" fill="#FFF"/>
+      <path d="M256 135 L304 135 L300 200 L260 200 Z" fill="#3E7B5C"/>
+      <rect x="268" y="150" width="24" height="6" rx="2" fill="#FFF" opacity="0.8"/>
+
+      <rect x="0" y="140" width="400" height="70" fill="#D4A373"/>
+      <rect x="0" y="140" width="400" height="10" fill="#BC8A5F"/>
+      <path d="M120 126 L124 140 L134 140 L138 126 Z" fill="#FFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="119" y="124" width="20" height="3" rx="1" fill="#E76F51"/>
+      <path d="M145 122 L150 140 L162 140 L167 122 Z" fill="#FFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="144" y="120" width="24" height="3" rx="1" fill="#3E7B5C"/>
+
+      <path d="M30 128 L34 140 L46 140 L50 128 Z" fill="#C97A63"/>
+      <circle cx="40" cy="122" r="7" fill="#81B29A"/>
+      <circle cx="45" cy="120" r="6" fill="#588157"/>
+    </svg>
+
+    <!-- 2. Hospital Phone Call Scene SVG -->
+    <svg id="svg-hospital" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="clinicWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F4FAF9"/>
+          <stop offset="100%" stop-color="#E2F0ED"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="250" fill="url(#clinicWall)"/>
+      <rect x="0" y="200" width="400" height="50" fill="#D3E5E2"/>
+      
+      <rect x="40" y="45" width="110" height="65" rx="8" fill="#FFF" stroke="#BCE3DD" stroke-width="2"/>
+      <rect x="85" y="60" width="20" height="8" rx="2" fill="#52B788"/>
+      <rect x="91" y="54" width="8" height="20" rx="2" fill="#52B788"/>
+      <text x="56" y="94" fill="#2D6A4F" font-size="11" font-weight="bold" font-family="sans-serif">마음건강 연세의원</text>
+
+      <circle cx="280" cy="98" r="28" fill="#F8C8A6"/>
+      <path d="M252 98 Q280 65 308 98 Z" fill="#2C3E50"/>
+      <circle cx="272" cy="100" r="3" fill="#333"/>
+      <circle cx="288" cy="100" r="3" fill="#333"/>
+      <path d="M276 110 Q280 115 284 110" stroke="#C86D51" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="267" cy="106" r="4" fill="#FFB4A2" opacity="0.6"/>
+      <circle cx="293" cy="106" r="4" fill="#FFB4A2" opacity="0.6"/>
+
+      <path d="M256 94 Q280 68 304 94" stroke="#4A5568" stroke-width="3.5" fill="none"/>
+      <circle cx="256" cy="96" r="6" fill="#4A5568"/>
+      <path d="M256 98 Q264 112 274 112" stroke="#4A5568" stroke-width="2" fill="none"/>
+      <circle cx="274" cy="112" r="3" fill="#2D3748"/>
+
+      <rect x="250" y="126" width="60" height="75" rx="10" fill="#74C69D"/>
+      <path d="M270 126 L280 140 L290 126 Z" fill="#FFF"/>
+
+      <rect x="0" y="140" width="400" height="70" fill="#FFFFFF"/>
+      <rect x="0" y="140" width="400" height="8" fill="#B7E4C7"/>
+
+      <rect x="180" y="122" width="36" height="20" rx="4" fill="#4A5568"/>
+      <path d="M184 118 Q198 114 212 118" stroke="#2D3748" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M198 136 Q215 145 220 140" stroke="#718096" stroke-width="2" fill="none"/>
+
+      <rect x="120" y="120" width="28" height="22" rx="3" fill="#FAF5EB" stroke="#CBD5E0"/>
+      <rect x="120" y="120" width="28" height="6" fill="#E76F51"/>
+      <text x="128" y="136" fill="#2C3531" font-size="9" font-weight="bold">11</text>
+    </svg>
+
+    <!-- 3. Hair Salon Phone Call Scene SVG -->
+    <svg id="svg-salon" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="salonWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF8F4"/>
+          <stop offset="100%" stop-color="#F9E9E0"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="250" fill="url(#salonWall)"/>
+      <rect x="0" y="200" width="400" height="50" fill="#EAD5C8"/>
+      
+      <path d="M60 40 Q95 20 130 40 L130 140 L60 140 Z" fill="#FFF" stroke="#E0A96D" stroke-width="4"/>
+      <line x1="68" y1="55" x2="85" y2="125" stroke="#FDE8D7" stroke-width="3" stroke-linecap="round"/>
+
+      <ellipse cx="95" cy="165" rx="22" ry="7" fill="#8D5B4C"/>
+      <rect x="92" y="168" width="6" height="30" fill="#A0AEC0"/>
+      <path d="M80 145 Q95 138 110 145 L106 162 L84 162 Z" fill="#C97A63"/>
+
+      <circle cx="275" cy="98" r="28" fill="#F8C8A6"/>
+      <path d="M247 96 Q275 60 303 96 Q295 118 247 96" fill="#774936"/>
+      <circle cx="268" cy="100" r="3" fill="#333"/>
+      <circle cx="284" cy="100" r="3" fill="#333"/>
+      <path d="M272 110 Q276 115 280 110" stroke="#C86D51" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="263" cy="106" r="4" fill="#FFB4A2" opacity="0.6"/>
+      <circle cx="289" cy="106" r="4" fill="#FFB4A2" opacity="0.6"/>
+
+      <rect x="290" y="88" width="12" height="26" rx="4" fill="#2B2D42"/>
+      <line x1="284" y1="130" x2="295" y2="108" stroke="#F8C8A6" stroke-width="6" stroke-linecap="round"/>
+
+      <rect x="246" y="126" width="58" height="75" rx="10" fill="#2B2D42"/>
+      <path d="M260 126 L275 145 L290 126 Z" fill="#F4A261"/>
+
+      <rect x="0" y="145" width="400" height="65" fill="#E8D1C5"/>
+      <rect x="0" y="145" width="400" height="8" fill="#D3B8AA"/>
+      <rect x="170" y="125" width="10" height="22" rx="2" fill="#E76F51"/>
+      <rect x="183" y="120" width="12" height="27" rx="3" fill="#81B29A"/>
+      <circle cx="175" cy="122" r="3" fill="#FFF"/>
+    </svg>
+
+    <!-- 4. Part-time First Day Greeting Scene SVG -->
+    <svg id="svg-parttime" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="storeWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FCF9F0"/>
+          <stop offset="100%" stop-color="#F5ECCE"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="250" fill="url(#storeWall)"/>
+      <rect x="0" y="200" width="400" height="50" fill="#D8CAB5"/>
+      
+      <rect x="30" y="50" width="120" height="8" rx="2" fill="#BCAAA4"/>
+      <rect x="30" y="90" width="120" height="8" rx="2" fill="#BCAAA4"/>
+      <ellipse cx="50" cy="46" rx="12" ry="6" fill="#DDA15E"/>
+      <ellipse cx="80" cy="45" rx="10" ry="7" fill="#BC6C25"/>
+      <rect x="110" y="38" width="14" height="14" rx="2" fill="#81B29A"/>
+      <rect x="45" y="78" width="16" height="14" rx="2" fill="#E07A5F"/>
+      <rect x="75" y="76" width="22" height="16" rx="3" fill="#F4A261"/>
+      <ellipse cx="120" cy="85" rx="11" ry="6" fill="#DDA15E"/>
+
+      <circle cx="270" cy="98" r="28" fill="#F8C8A6"/>
+      <path d="M242 98 Q270 65 298 98 Z" fill="#3D405B"/>
+      <circle cx="262" cy="100" r="3" fill="#333"/>
+      <circle cx="278" cy="100" r="3" fill="#333"/>
+      <path d="M266 110 Q270 116 274 110" stroke="#C86D51" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="257" cy="106" r="4" fill="#FFB4A2" opacity="0.6"/>
+      <circle cx="283" cy="106" r="4" fill="#FFB4A2" opacity="0.6"/>
+
+      <rect x="240" y="126" width="60" height="75" rx="10" fill="#FFF"/>
+      <path d="M246 132 L294 132 L290 200 L250 200 Z" fill="#3E7B5C"/>
+      <rect x="256" y="146" width="22" height="7" rx="2" fill="#F4A261"/>
+
+      <circle cx="218" cy="88" r="8" fill="#F8C8A6"/>
+      <path d="M242 135 L218 88" stroke="#F8C8A6" stroke-width="7" stroke-linecap="round"/>
+      <path d="M208 80 Q212 84 208 88" stroke="#F4A261" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M214 74 Q218 78 214 82" stroke="#F4A261" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+      <rect x="0" y="145" width="400" height="65" fill="#EFE8D8"/>
+      <rect x="0" y="145" width="400" height="8" fill="#D3C7B0"/>
+      <rect x="150" y="120" width="30" height="26" rx="3" fill="#4A5568"/>
+      <rect x="154" y="124" width="22" height="14" rx="2" fill="#E2E8F0"/>
+    </svg>
+  </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
